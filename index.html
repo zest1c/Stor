@@ -2,158 +2,228 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dark Fantasy Store</title>
-    <!-- Подключение скрипта Telegram Web App -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>TUZ SHOP</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
     <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         :root {
-            --bg-main: #1E2320; /* Мрачный серо-зеленый фон */
-            --bg-card: #2D3530; /* Цвет старого камня для карточек */
-            --accent-gold: #C8A951; /* Золотое свечение древа */
-            --accent-gold-dark: #8C7345;
-            --text-main: #D6D3C4;
-            --text-muted: #8A938C;
+            --background: #0A0910;
+            --card: #17151F;
+            --text: #FFFFFF;
+            --hint: #8A8A93;
+            --accent: #2481CC;
         }
 
         body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            padding: 16px;
+            padding: 16px 16px 40px;
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
-        h1 {
+        .header {
             text-align: center;
-            color: var(--accent-gold);
-            font-size: 24px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 24px;
-            text-shadow: 0 0 10px rgba(200, 169, 81, 0.3);
+            margin: 8px 0 28px;
         }
 
-        /* Сетка в два столбца для телефонов */
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+        .avatar {
+            width: 80px;
+            height: 80px;
+            display: block;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--card);
+        }
+
+        .logo-title {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 42px;
+        }
+
+        .nav-menu button {
+            border: 0;
+            padding: 4px 10px;
+            background: transparent;
+            color: var(--text);
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .category-title {
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
 
         .product-card {
-            background-color: var(--bg-card);
-            border: 1px solid #3E4741;
-            border-radius: 12px;
-            padding: 12px;
-            text-align: center;
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            border: 0;
+            padding: 0;
+            background: transparent;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.12s ease, opacity 0.12s ease;
+        }
+
+        .product-card:active {
+            transform: scale(0.97);
+            opacity: 0.75;
         }
 
         .product-card img {
             width: 100%;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            /* Легкий фильтр для атмосферы */
-            filter: sepia(0.3) brightness(0.8) contrast(1.2); 
+            aspect-ratio: 21 / 9;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: var(--card);
         }
 
         .product-title {
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .product-price {
+            margin-bottom: 5px;
+            font-size: 20px;
+            font-weight: 800;
         }
 
         .product-desc {
-            font-size: 10px;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-
-        .price {
-            color: var(--accent-gold);
-            font-size: 16px;
-            font-weight: bold;
-            margin-bottom: 12px;
-            text-shadow: 0 0 5px rgba(200, 169, 81, 0.4);
-        }
-
-        .buy-button {
-            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
-            color: #1E2320;
-            border: none;
-            border-radius: 8px;
-            padding: 8px;
-            font-weight: bold;
-            font-size: 14px;
-            cursor: pointer;
-            width: 100%;
-            transition: 0.2s;
-        }
-
-        .buy-button:active {
-            transform: scale(0.95);
-            background: var(--accent-gold-dark);
+            color: var(--hint);
+            font-size: 13px;
+            line-height: 1.35;
         }
     </style>
 </head>
+
 <body>
+    <header class="header">
+        <img
+            src="https://via.placeholder.com/80"
+            alt="TUZ SHOP"
+            class="avatar"
+        >
+        <div class="logo-title">TUZ SHOP</div>
+    </header>
 
-    <h1>Витрина товаров</h1>
+    <nav class="nav-menu" aria-label="Навигация">
+        <button type="button" data-action="main">Главная</button>
+        <button type="button" data-action="support">Поддержка</button>
+        <button type="button" data-action="faq">FAQ</button>
+        <button type="button" data-action="offer">Договор Оферты</button>
+    </nav>
 
-    <div class="grid-container">
-        
-        <!-- Карточка товара 1 -->
-        <div class="product-card">
-            <div class="product-title">5 000 В-баксов</div>
-            <div class="product-desc">Со входом в аккаунт</div>
-            <div class="price">2 349 ₽</div>
-            <!-- Кнопка передает ID товара в функцию buyItem -->
-            <button class="buy-button" onclick="buyItem('vbucks_5000')">Купить</button>
+    <main>
+        <div class="category-title">Fortnite</div>
+
+        <div class="product-list">
+            <button class="product-card" type="button" data-product="vbucks_2800">
+                <img
+                    src="https://via.placeholder.com/600x250/0033cc/ffffff?text=2.800+V-BUCKS"
+                    alt="2800 В-баксов"
+                >
+                <span class="product-title">2800 В-баксов</span>
+                <span class="product-price">1 399 ₽</span>
+                <span class="product-desc">
+                    2800 В-баксов со входом в аккаунт / по ID
+                </span>
+            </button>
+
+            <button class="product-card" type="button" data-product="vbucks_5000">
+                <img
+                    src="https://via.placeholder.com/600x250/0033cc/ffffff?text=5.000+V-BUCKS"
+                    alt="5000 В-баксов"
+                >
+                <span class="product-title">5000 В-баксов</span>
+                <span class="product-price">2 349 ₽</span>
+                <span class="product-desc">
+                    5000 В-баксов со входом в аккаунт / по ID
+                </span>
+            </button>
+
+            <button class="product-card" type="button" data-product="vbucks_13500">
+                <img
+                    src="https://via.placeholder.com/600x250/0033cc/ffffff?text=13.500+V-BUCKS"
+                    alt="13500 В-баксов"
+                >
+                <span class="product-title">13 500 В-баксов</span>
+                <span class="product-price">5 445 ₽</span>
+                <span class="product-desc">
+                    13 500 В-баксов со входом в аккаунт / по ID
+                </span>
+            </button>
         </div>
-
-        <!-- Карточка товара 2 -->
-        <div class="product-card">
-            <div class="product-title">13 500 В-баксов</div>
-            <div class="product-desc">Со входом в аккаунт</div>
-            <div class="price">5 445 ₽</div>
-            <button class="buy-button" onclick="buyItem('vbucks_13500')">Купить</button>
-        </div>
-
-        <!-- Карточка товара 3 -->
-        <div class="product-card">
-            <div class="product-title">170 Гемов</div>
-            <div class="product-desc">По ID игрока</div>
-            <div class="price">1 099 ₽</div>
-            <button class="buy-button" onclick="buyItem('gems_170')">Купить</button>
-        </div>
-
-        <!-- Карточка товара 4 -->
-        <div class="product-card">
-            <div class="product-title">Алмазный Пасс</div>
-            <div class="product-desc">Подарком</div>
-            <div class="price">1 290 ₽</div>
-            <button class="buy-button" onclick="buyItem('pass_diamond')">Купить</button>
-        </div>
-
-    </div>
+    </main>
 
     <script>
-        // Подключаем Telegram API
-        let tg = window.Telegram.WebApp;
-        tg.expand(); // Разворачиваем окно на весь экран
+        const tg = window.Telegram?.WebApp;
 
-        // Функция покупки
-        function buyItem(itemId) {
-            // Вибрация при нажатии (работает на большинстве телефонов в ТГ)
-            tg.HapticFeedback.impactOccurred('medium');
-            
-            // Отправляем невидимое сообщение боту с ID товара и закрываем сайт
-            tg.sendData(itemId); 
+        if (tg) {
+            tg.ready();
+            tg.expand();
+            tg.setHeaderColor("#0A0910");
+            tg.setBackgroundColor("#0A0910");
+            tg.enableClosingConfirmation();
         }
+
+        document.querySelectorAll(".product-card").forEach(card => {
+            card.addEventListener("click", () => {
+                if (!tg) {
+                    alert("Откройте магазин через Telegram.");
+                    return;
+                }
+
+                tg.HapticFeedback?.impactOccurred("medium");
+
+                tg.sendData(JSON.stringify({
+                    action: "buy",
+                    product: card.dataset.product
+                }));
+            });
+        });
+
+        document.querySelectorAll("[data-action]").forEach(button => {
+            button.addEventListener("click", () => {
+                if (!tg) return;
+
+                tg.HapticFeedback?.selectionChanged();
+                tg.sendData(JSON.stringify({
+                    action: button.dataset.action
+                }));
+            });
+        });
     </script>
 </body>
 </html>
