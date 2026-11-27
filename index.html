@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Fantasy Store</title>
+    <!-- Подключение скрипта Telegram Web App -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-main: #1E2320; /* Мрачный серо-зеленый фон */
+            --bg-card: #2D3530; /* Цвет старого камня для карточек */
+            --accent-gold: #C8A951; /* Золотое свечение древа */
+            --accent-gold-dark: #8C7345;
+            --text-main: #D6D3C4;
+            --text-muted: #8A938C;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 16px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--accent-gold);
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            text-shadow: 0 0 10px rgba(200, 169, 81, 0.3);
+        }
+
+        /* Сетка в два столбца для телефонов */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid #3E4741;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            /* Легкий фильтр для атмосферы */
+            filter: sepia(0.3) brightness(0.8) contrast(1.2); 
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .product-desc {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: var(--accent-gold);
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-shadow: 0 0 5px rgba(200, 169, 81, 0.4);
+        }
+
+        .buy-button {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+            color: #1E2320;
+            border: none;
+            border-radius: 8px;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .buy-button:active {
+            transform: scale(0.95);
+            background: var(--accent-gold-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Витрина товаров</h1>
+
+    <div class="grid-container">
+        
+        <!-- Карточка товара 1 -->
+        <div class="product-card">
+            <div class="product-title">5 000 В-баксов</div>
+            <div class="product-desc">Со входом в аккаунт</div>
+            <div class="price">2 349 ₽</div>
+            <!-- Кнопка передает ID товара в функцию buyItem -->
+            <button class="buy-button" onclick="buyItem('vbucks_5000')">Купить</button>
+        </div>
+
+        <!-- Карточка товара 2 -->
+        <div class="product-card">
+            <div class="product-title">13 500 В-баксов</div>
+            <div class="product-desc">Со входом в аккаунт</div>
+            <div class="price">5 445 ₽</div>
+            <button class="buy-button" onclick="buyItem('vbucks_13500')">Купить</button>
+        </div>
+
+        <!-- Карточка товара 3 -->
+        <div class="product-card">
+            <div class="product-title">170 Гемов</div>
+            <div class="product-desc">По ID игрока</div>
+            <div class="price">1 099 ₽</div>
+            <button class="buy-button" onclick="buyItem('gems_170')">Купить</button>
+        </div>
+
+        <!-- Карточка товара 4 -->
+        <div class="product-card">
+            <div class="product-title">Алмазный Пасс</div>
+            <div class="product-desc">Подарком</div>
+            <div class="price">1 290 ₽</div>
+            <button class="buy-button" onclick="buyItem('pass_diamond')">Купить</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Подключаем Telegram API
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Разворачиваем окно на весь экран
+
+        // Функция покупки
+        function buyItem(itemId) {
+            // Вибрация при нажатии (работает на большинстве телефонов в ТГ)
+            tg.HapticFeedback.impactOccurred('medium');
+            
+            // Отправляем невидимое сообщение боту с ID товара и закрываем сайт
+            tg.sendData(itemId); 
+        }
+    </script>
+</body>
+</html>
